@@ -142,6 +142,41 @@
     border-radius:14px; padding:12px; font-size:1.2rem; letter-spacing:1px;
   }
   em.piet{color:var(--rood); font-style:normal; font-weight:bold;}
+
+  /* Sinterklaasjournaal */
+  .jbanner{
+    background:#0b1e45; color:#fff; font-weight:bold; letter-spacing:3px;
+    text-transform:uppercase; font-size:1rem; text-align:center;
+    padding:10px; border-radius:8px; border-bottom:4px solid #c62828;
+    font-family:Georgia,serif;
+  }
+  .jbanner span{color:#ffd76e; font-size:.78rem; letter-spacing:2px;}
+  .jticker{background:#12224e; color:#cfe0ff; overflow:hidden; border-radius:8px; font-size:.78rem; white-space:nowrap; padding:6px 0; margin-top:8px;}
+  .jticker .track{display:inline-block; animation:tick 30s linear infinite;}
+  .jticker .track span{margin:0 28px;}
+  @keyframes tick{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  .geheim{
+    background:#14100c; color:#e8dfc8; border:2px solid #5e0a13; border-radius:10px;
+    padding:14px; margin:12px 0; font-family:Georgia,serif; font-size:.95rem;
+  }
+  .stempelrood{
+    display:inline-block; border:2.5px solid #c62828; color:#ff6b6b; font-weight:bold;
+    letter-spacing:2px; padding:4px 10px; border-radius:6px; transform:rotate(-3deg);
+    font-size:.78rem; margin-bottom:8px; background:rgba(198,40,40,.08);
+  }
+  .geheim p{margin:6px 0;}
+  .geheim .mon{font-family:'Courier New',monospace; color:#ffd76e; font-size:.9rem;}
+  .decodeer{
+    background:#0b0f14; border:1px solid #2a3b2a; color:#8a9a8a;
+    font-family:'Courier New',monospace; font-size:1.35rem; letter-spacing:5px;
+    padding:16px 8px; border-radius:10px; text-align:center; margin-top:12px;
+    white-space:nowrap; overflow:hidden;
+  }
+  .decodeer .dk{opacity:.3; color:#55655a;}
+  .decodeer .dk.klaar{opacity:1; color:#57e389; text-shadow:0 0 8px rgba(87,227,137,.6);}
+  .vertaler .naar .dk{opacity:.35;}
+  .vertaler .naar .dk.klaar{opacity:1;}
+  .jregel{font-size:.8rem; color:#7a6f61; font-style:italic; margin:12px 0 0;}
 </style>
 </head>
 <body>
@@ -154,19 +189,27 @@
 <main>
   <!-- ============ INTRO ============ -->
   <section id="screen-intro">
+    <div class="jbanner">Sinterklaasjournaal <span>· Speciale uitzending</span></div>
+    <div class="jticker"><div class="track"><span>⚡ PIETEN LAATSTE NIEUWS:</span><span>STOOMBOOT GEZIEN BIJ DE LANTAARNS VAN HOI AN</span><span>PAKJE OPGEDOKEN TUSSEN DE RIJSTTERRASSEN VAN BALI</span><span>RAAD VAN PAKJESZAKEN: “VERANTWOORDING AFSLAAG LOOPT VAST”</span><span>KASPER MELDT UIT THAILAND: “DE SINT PUFFT, DE KETEL LOOPT WARM”</span><span>HOOFDPIET COMMUNICATIE: “DE CODE BLIJFT GEHEIM. VOORAL VOOR PIETEN.”</span><span>⚡ PIETEN LAATSTE NIEUWS:</span><span>STOOMBOOT GEZIEN BIJ DE LANTAARNS VAN HOI AN</span><span>PAKJE OPGEDOKEN TUSSEN DE RIJSTTERRASSEN VAN BALI</span><span>RAAD VAN PAKJESZAKEN: “VERANTWOORDING AFSLAAG LOOPT VAST”</span><span>KASPER MELDT UIT THAILAND: “DE SINT PUFFT, DE KETEL LOOPT WARM”</span><span>HOOFDPIET COMMUNICATIE: “DE CODE BLIJFT GEHEIM. VOORAL VOOR PIETEN.”</span></div></div>
     <h1>De Stoomboot die verkeerd afslaat
-      <span class="ond">Een speurtocht voor Thomas</span>
+      <span class="ond">Dossier voor Thomas — uitsluitend</span>
     </h1>
     <div class="kaart">
+      <div class="geheim">
+        <div class="stempelrood">VERTRAUWELIJK · DOSSIER GP-2026-0512</div>
+        <p class="mon">Geadresseerde: THOMAS — uitsluitend, en onder pietened.</p>
+        <p class="mon">Versleuteld door de Hoofdpiet Communicatie. Niet kopiëren, niet doorsturen, niet aan de buurpiet laten lezen.</p>
+        <p class="mon">Bij ongeautoriseerd openen treden de Pietenonlusten in werking.</p>
+      </div>
       <div class="verhaal">
-        <p>Beste Thomas,</p>
-        <p>Het zegel van de Grote Pietenraad, hoogste geheimhouding, subsidieverstrekking Sinterklaas B.V.:</p>
-        <p>Het is misgegaan. In de nacht van afgelopen vrijdag heeft de <em class="piet">stoomboot van Sint een verkeerde afslag genomen</em>. In plaats van richting de pakjesavond voer de boot de grote vaarroute op en meerde hij aan… in <strong>Azië</strong>.</p>
-        <p>Sint is nu ergens tussen Vietnam, Thailand, Cambodja en Indonesië, en de cadeaus zijn verspreid achtergelaten in de havens onderweg.</p>
-        <p>Jij bent de enige die hem terug kan vinden. Volg de route, los elke haven op en wees op tijd: <strong>de boot moet vóór pakjesavond terug zijn.</strong></p>
+        <p><strong>Goedenavond.</strong> Hier volgt het Sinterklaasjournaal, speciale uitzending.</p>
+        <p>Het nieuws van vanavond: de <em class="piet">stoomboot van Sint heeft tijdens de jaarlijkse pakjesvaart een verkeerde afslag genomen</em>. In plaats van richting pakjesavond voer de boot de grote vaarroute op — en meerde hij aan, in <strong>Azië</strong>.</p>
+        <p>Buitenlandcorrespondent Kasper reist hem achterna en meldt: sporen in <strong>vier landen</strong>. Een Piet gezien tussen de <strong>lantaarns van Hoi An</strong> in Vietnam; de boot gesignaleerd bij de tempels van <strong>Bangkok</strong>, waar hij bij het ochtendgloren verdacht veel op een tempeldak leek; een schoen opgedoken bij <strong>Angkor Wat</strong> in Cambodja; en een pakjes-spoor tussen de rijstterrassen en stranden van <strong>Indonesië</strong>.</p>
+        <p>De Raad van Pakjeszaken diende intussen in allerijl een nood-aanvraag in om Sint terug te halen, maar de verantwoording liep vast: niemand kon uitleggen hoe je “verkeerd varen” verantwoordt. Zelfs met alle steun van de Pietengemeenschap is de terugweg dus papier-technisch afgesloten.</p>
+        <p><strong>Daarom het laatste journaalitem:</strong> slechts één persoon kan de routecode ontcijferen en Sint vóór pakjesavond terugvaren. U, Thomas. De klok tikt — Sint pufft al stoom.</p>
       </div>
       <button class="knop goud" id="btnStart">⛵ Start de reis</button>
-      <p class="muted" style="text-align:center; margin-top:10px;">Bij het starten begint de klok te lopen. Snelheid is nodig, Sint wacht.</p>
+      <p class="muted" style="text-align:center; margin-top:10px;">Bij het starten begint de klok te lopen. Het Journaal gaat door tot Sint thuis is.</p>
     </div>
   </section>
 
@@ -186,19 +229,19 @@
         <li data-stap="1">
           <div class="knopje">📦</div>
           <div class="naam">Haven 1 — De Pakjeskist</div>
-          <div class="status">De Pieten verzegelden een aanwijzing in een kist vol her en der geduwde pakjes.</div>
+          <div class="status">Laatste journaalbericht uit de laadruimte: “Kist verzegeld — 15 pakjes, 1 geheim.”</div>
           <div class="stempel" hidden>HAVEN GEHAALD</div>
         </li>
         <li data-stap="2">
           <div class="knopje">🎨</div>
           <div class="naam">Haven 2 — De Kleurenwijk</div>
-          <div class="status">Hier spraken de Pieten in hun eigen taal over een warme plek.</div>
+          <div class="status">Kasper bericht uit Hoi An: de Pieten spreken hier in kleuren en in hun eigen taal.</div>
           <div class="stempel" hidden>HAVEN GEHAALD</div>
         </li>
         <li data-stap="3">
           <div class="knopje">🚢</div>
           <div class="naam">Finale haven — Waar Sint ligt te dampen</div>
-          <div class="status">De laatste etappe. Alleen te bevaren vanaf een telefoon.</div>
+          <div class="status">Het laatste item van vanavond: Sint ligt voor anker. Alleen te bevaren vanaf een telefoon.</div>
           <div class="stempel" hidden>HAVEN GEHAALD</div>
         </li>
         <li data-stap="4">
@@ -215,26 +258,30 @@
   <!-- ============ HAVEN 1 ============ -->
   <section id="screen-h1" hidden>
     <h1>Haven 1 — De Pakjeskist
-      <span class="ond">3D-puzzel van de Pieten</span>
+      <span class="ond">3D-puzzel van de Pakjespiet</span>
     </h1>
     <div class="kaart">
+      <div class="jbanner">Sinterklaasjournaal <span>· Havennieuws 1</span></div>
       <div class="verhaal">
-        <p>In de laadruimte van de stoomboot staat een <strong>doos met 15 vreemd gevormde pakjes</strong>. De Piet die de aanwijzing verstopte, schreef zijn boodschap op de kist — maar pas als <em>alle pakjes precies passen</em>, staat de hele boodschap goed leesbaar bovenaan.</p>
-        <p>Vul de doos. Alles moet passen, niets mag uitsteken. De woorden die dan zichtbaar zijn, typ je hieronder in.</p>
+        <p><strong>Item 1 — de Pakjeskist.</strong> Correspondent Kasper, rechtstreeks uit de laadruimte: “De Pakjespiet heeft de kist dichtgetimmerd, na een aanvraagronde waarin hij twee keer afkeurde. Eerste afkeuring: pakjes staken boven het kader uit — ‘zonder dekking van de verantwoording gaat hier niets de kist in’, aldus de Piet die ooit aanvragen beoordeelde bij de Pakjeszaken. Tweede afkeuring: precies hetzelfde, maar dan bozer.”</p>
+        <p>“Pas als álle vijftien pakjes exact passen, wordt de aanvraag goedgekeurd en is de boodschap op de kist leesbaar. De Pieten schreven hem er met stift op — in pietenslang weliswaar, dus ontcijferen bij de Hoofdpiet Communicatie.”</p>
       </div>
+      <p><strong>Vul de doos: alles moet passen, niets mag uitsteken.</strong> Wat er dan in dikke letters op de kist staat, typ je hieronder in — de Hoofdpiet ontsleutelt het wel even.</p>
       <label for="antwoord1"><strong>Wat staat er in dikke letters op de pakjeskist?</strong></label>
       <input type="text" id="antwoord1" autocomplete="off" placeholder="typ hier wat je ziet…">
       <button class="knop" id="btnCheck1">Controleer de boodschap</button>
       <p class="foutmelding" id="fout1"></p>
       <p class="hinttekst" id="hint1" hidden>Hint: de Piet schreef het met stift — het gaat over de plek waar de stroom vandaan komt. Eén woord, twee stukken.</p>
 
+      <p class="jregel" id="decodeerlabel1" hidden>🌀 De Hoofdpiet Communicatie ontsleutelt, letter voor letter…</p>
+      <div class="decodeer" id="decodeer1" hidden></div>
+
       <div class="onthulling" id="onthulling1">
-        <p>🌀 De Piet die op wacht stond knikt tevreden: <em>"Klopt helemaal. Je mag doorvaren."</em></p>
-        <p>Hij fluistert de havenaanwijzing:</p>
+        <p>🌀 De Hoofdpiet knikt: <em>“Klopt. Aanvraag compleet, verantwoording in orde — je krijgt goedkeuring tot doorvaren.”</em></p>
         <p class="locatie">» ZOEK IN DE METERKAST «</p>
-        <p class="muted">Daar ligt het eerste cadeau, verstopt waar de stroom vandaan komt.</p>
+        <p class="muted">Het eerste cadeau ligt daar, verstopt waar de stroom vandaan komt. Het Journaal is erbij: er wordt gefluisterd dat Piet Stekker hier al eerder verdacht vaak langskwam.</p>
       </div>
-      <button class="knop goud" id="btnKlaar1" hidden>Terug naar de route ➜</button>
+      <button class="knop goud" id="btnKlaar1" hidden>Terug naar het journaal ➜</button>
     </div>
   </section>
 
@@ -244,6 +291,11 @@
       <span class="ond">Krantenpuzzel van de Pietenraad</span>
     </h1>
     <div class="kaart">
+      <div class="jbanner">Sinterklaasjournaal <span>· Havennieuws 2</span></div>
+      <div class="verhaal">
+        <p><strong>Item 2 — de Kleurenwijk.</strong> Kasper bericht uit Hoi An, Vietnam: “In dit stadje hangen duizend lantaarns in rood, geel, blauw en wit — precies de vlagkleuren die Thomas zag op zijn reis, van de lantaarns hier in Vietnam tot de vlaggen over Bangkok, Phnom Penh en de overtocht naar Bali. De Pieten van de Kleurenwijk hangen hier hun signalen mee uit.”</p>
+        <p>“Officiële mededeling van de Raad van Pakjeszaken: signalen zijn alléén geldig als ze aan de beurt zijn volgens protocol. Verkeerde signalen worden aangemerkt als onverantwoorde uitgaven en niet goedgekeurd.”</p>
+      </div>
       <div class="vk">
         <div class="vkop"><span>Pietenblad — Puzzelrubriek</span><span>Nr. 2</span></div>
         <h3>Wat zou er op het vraagteken kunnen staan?</h3>
@@ -284,11 +336,11 @@
       </div>
 
       <div class="onthulling" id="onthulling2">
-        <p>De Piet van de Kleurenwijk lacht: <em>"Prima aanvraag, alles klopt en de verantwoording is in orde. Je krijgt goedkeuring tot doorvaren."</em></p>
+        <p>De Piet van de Kleurenwijk lacht: <em>“Prima aanvraag, alles klopt en de verantwoording is in orde. Goedgekeurd, zoals jullie dat bij ERAC gewend zijn — stap voor stap, en altijd netjes ondertekend.”</em></p>
         <p class="locatie">» ZOEK IN DE PANNENLADE «</p>
-        <p class="muted">Het tweede cadeau ligt in de keuken, waar het warm en droog blijft.</p>
+        <p class="muted">Het tweede cadeau ligt in de keuken, waar het warm en droog blijft. Journaalflits: Piet Warmbak werd hier eerder gespot met een stapel nieuwe pannen. Samenvallend? De Pieten noemen het “verantwoord toevallig”.</p>
       </div>
-      <button class="knop goud" id="btnKlaar2" hidden>Terug naar de route ➜</button>
+      <button class="knop goud" id="btnKlaar2" hidden>Terug naar het journaal ➜</button>
     </div>
   </section>
 
@@ -298,8 +350,11 @@
       <span class="ond">Alleen te bevaren vanaf een telefoon</span>
     </h1>
     <div class="kaart">
+      <div class="jbanner">Sinterklaasjournaal <span>· Havennieuws 3 — het laatste item</span></div>
       <div class="verhaal">
-        <p>De laatste etappe. Sint ligt ergens voor anker in een smalle baai, omringd van boeien. <strong>Kantel je telefoon naar links en rechts</strong> om de stoomboot te sturen, vaar door de poorten en raak de boeien niet: de romp houdt maar drie botsingen aan.</p>
+        <p><strong>Item 3 — de Finale haven.</strong> Kasper, uw correspondent, meldt uit de eilandengroep ten zuiden van Bangkok: “Sint ligt hier voor anker in een smalle baai, precies het soort water waar Thomas vorige zomer van eiland naar eiland heeft gezeild — alleen dan thais, en met meer palmmodderen in de rigging.”</p>
+        <p>“De baai is nauw, de boeien staan scherp en de Pietenraad heeft de vaarroute alléén goedgekeurd voor schepen met een gekeurde romp: drie klap raken is te veel. De stuurinstallatie werkt op kantelen — vandaar: uitsluitend te bevaren vanaf een telefoon.”</p>
+        <p><strong>Kantel je telefoon naar links en rechts</strong> om de stoomboot te sturen, vaar door de poorten en raak de boeien niet.</p>
         <p>Haal <strong>10 poorten</strong> en je meert af bij Sint zelf.</p>
       </div>
       <button class="knop goud" id="btnZeil">⚓ Laat de boot los</button>
@@ -311,10 +366,13 @@
         </div>
         <p class="sensorstatus" id="sensorstatus"></p>
       </div>
+      <p class="jregel" id="decodeerlabel3" hidden>🌀 De Hoofdpiet Communicatie ontsleutelt Sints laatste aanwijzing…</p>
+      <div class="decodeer" id="decodeer3" hidden></div>
       <div class="onthulling" id="onthulling3">
         <p>💥 De mist trekt op. Daar ligt hij: de <strong>stoomboot van Sint</strong>, veilig afgemeerd. Sint wuift van boven dek.</p>
-        <p><em>"Thomas! Je hebt de hele route gezeild — knap werk. Eén pakje heb ik nog bij me, maar deze oude heer is het warm geworden. Ik lig waar het huis het heetst is, waar zelfs de stoomboot zijn stoom vandaan zou willen hebben…"</em></p>
+        <p><em>“Thomas! Elke haven, elke aanwijzing — keurig verantwoord, zoals de Raad dat van jou gewend is. Eén pakje heb ik nog bij me, maar deze oude heer is het warm geworden na al die reizen. Ik lig waar het huis het heetst is — warm, zoals Phnom Penh in april…”</em></p>
         <p class="locatie">» ZOEK BIJ DE CV-KETEL «</p>
+        <p class="muted">Het Journaal sluit af: hier ligt het derde cadeau, waar de stoom vandaan komt die de stoomboot zelf ook zo graag had gewild.</p>
       </div>
       <button class="knop goud" id="btnKlaar3" hidden>Naar pakjesavond 🎁</button>
     </div>
@@ -326,24 +384,23 @@
       <span class="ond">Pakjesavond gered</span>
     </h1>
     <div class="kaart">
-      <div class="slotbanner">🎁 SINT GEVONDEN — PAKJESAVOND GERED 🎁</div>
-      <p style="margin-top:14px;">Van de Grote Pietenraad, ter goedkeuring voorgedragen en volledig verantwoord:</p>
+      <div class="jbanner">Sinterklaasjournaal <span>· Slotuitzending</span></div>
+      <div class="slotbanner" style="margin-top:12px;">🎁 SINT GEVONDEN — PAKJESAVOND GERED 🎁</div>
+      <p style="margin-top:14px;">Het Journaal sluit af met het laatste item, ter goedkeuring voorgedragen en volledig verantwoord:</p>
       <div class="gedicht">Beste Thomas,
 
 De stoomboot nam een afslag, ergens in de nacht:
 een Piet aan het roer die de koers niet meer dacht.
-Zo voer hij naar het Oosten, langs vier mooie land,
-met Sint aan de overzijde, licht verbrand.
+Van Hoi An tot aan Bangkok, van Angkor tot Bali's zand
+verstopte de Pieten overal een pakje, keurig bij de hand.
 
 Maar jij: je kwam, je zag en puzzelde met glans —
 de kist, de kleuren, de baai: geen enkele keer een kans!
-Zoals jouw aanvragen bij ERAC: stipt, scherp, compleet.
-Sint zeilde achter je aan, de ketel warm — pakjesavond gered. Geniet!
+Net als jouw aanvragen bij ERAC: stipt, scherp, compleet,
+keurde jij de havenronde: alles verantwoord, discreet.
 
-En nu de laatste vraag, van ons, de hele Pietentroep:
-welke plek in huis verwarmt de stoomboot en zijn schroef?
-Daar ligt het allermooiste pak, vers oranje gepaakt —
-vergeet de ketel niet, want daar heb jij... je grootste cadeau verwacht.
+De ketel bruist, de boot is vast, de Pieten roepen 'hooray':
+pakjesavond, beste Thomas — welverdiend, en voor jou: vandaag!
 </div>
       <p class="muted" style="text-align:center; margin-top:12px;">Van harte, en welverdiend. 🎅⛵</p>
     </div>
@@ -469,6 +526,39 @@ function norm(s){
     .replace(/[^a-z0-9]/g,"");
 }
 
+/* ================= Letter-voor-letter ontcijfering ================= */
+function decodeer(el, tekst, perLetter, klaar){
+  el.hidden = false;
+  el.textContent = "";
+  var spans = [];
+  for(var i=0;i<tekst.length;i++){
+    var s = document.createElement("span");
+    s.className = "dk";
+    s.textContent = (tekst[i]===" ") ? "\u00A0" : tekst[i];
+    el.appendChild(s); spans.push(s);
+  }
+  var rommel = "ABCDEFGHKMNPRSTUVWXYZ0123456789#&@%";
+  var i = 0;
+  function volgende(){
+    if(i >= spans.length){ if(klaar) setTimeout(klaar, 450); return; }
+    var sp = spans[i], echt = tekst[i];
+    var fl = 0, maxFl = 3 + Math.floor(Math.random()*4);
+    function flikker(){
+      if(fl < maxFl){
+        sp.textContent = rommel[Math.floor(Math.random()*rommel.length)];
+        fl++; setTimeout(flikker, 55);
+      } else {
+        sp.textContent = (echt===" ") ? "\u00A0" : echt;
+        sp.classList.add("klaar");
+        piep(460 + i*38, 70);
+        i++; setTimeout(volgende, perLetter || 260);
+      }
+    }
+    flikker();
+  }
+  setTimeout(volgende, 300);
+}
+
 /* ================= HAVEN 1 ================= */
 document.getElementById("btnCheck1").addEventListener("click", check1);
 document.getElementById("antwoord1").addEventListener("keydown", function(e){ if(e.key==="Enter") check1(); });
@@ -478,13 +568,15 @@ function check1(){
   var fout = document.getElementById("fout1");
   if(v === "stroomdoos" || v === "destroomdoos" || v === "stroom" || v === "stroomdozen"){
     document.getElementById("fout1").textContent = "";
-    document.getElementById("onthulling1").classList.add("zichtbaar");
     document.getElementById("btnCheck1").hidden = true;
     document.getElementById("antwoord1").disabled = true;
     document.getElementById("hint1").hidden = true;
-    document.getElementById("btnKlaar1").hidden = false;
-    staat.haven1 = true; slaOp();
-    piep(660); piep(880,150);
+    document.getElementById("decodeerlabel1").hidden = false;
+    decodeer(document.getElementById("decodeer1"), "STROOMDOOS", 260, function(){
+      document.getElementById("onthulling1").classList.add("zichtbaar");
+      document.getElementById("btnKlaar1").hidden = false;
+      staat.haven1 = true; slaOp();
+    });
   } else {
     pogingen1++;
     fout.textContent = "Nee, dat staat er niet op de kist. Kijk nog eens goed naar de goed gevulde doos…";
@@ -524,17 +616,21 @@ document.querySelectorAll(".optie").forEach(function(o){
       document.querySelectorAll(".optie").forEach(function(x){ x.disabled = true; });
       document.getElementById("hint2").hidden = true;
       piep(660); setTimeout(function(){piep(880);},180);
-      // vertaler-animatie
+      // vertaler-animatie: letter voor letter ontcijferen
       var v = document.getElementById("vertaler");
       setTimeout(function(){
         v.classList.add("zichtbaar");
-        setTimeout(function(){
-          document.getElementById("onthulling2").classList.add("zichtbaar");
-          document.getElementById("btnKlaar2").hidden = false;
-          staat.haven2 = true; slaOp();
-          piep(990,200);
-        }, 1800);
-      }, 600);
+        var naar = v.querySelector(".naar");
+        naar.textContent = "";
+        decodeer(naar, "PANNENLADE", 240, function(){
+          setTimeout(function(){
+            document.getElementById("onthulling2").classList.add("zichtbaar");
+            document.getElementById("btnKlaar2").hidden = false;
+            staat.haven2 = true; slaOp();
+            piep(990,200);
+          }, 650);
+        });
+      }, 700);
     } else {
       pogingen2++;
       o.classList.add("fout");
@@ -740,10 +836,13 @@ function tekenBoot(y){
 function winVaart(){
   game.loopt = false;
   piep(660); setTimeout(function(){piep(880);},150); setTimeout(function(){piep(1100);},300);
-  document.getElementById("onthulling3").classList.add("zichtbaar");
-  document.getElementById("btnKlaar3").hidden = false;
   sensorstatus.textContent = "";
-  staat.haven3 = true; slaOp();
+  document.getElementById("decodeerlabel3").hidden = false;
+  decodeer(document.getElementById("decodeer3"), "CV-KETEL", 280, function(){
+    document.getElementById("onthulling3").classList.add("zichtbaar");
+    document.getElementById("btnKlaar3").hidden = false;
+    staat.haven3 = true; slaOp();
+  });
 }
 function verliesVaart(){
   game.loopt = false;
