@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8f0f1e">
+<title>De Stoomboot die verkeerd afslaat</title>
+<style>
+  :root{
+    --rood:#8f0f1e; --rood-donker:#5e0a13; --goud:#e8b04b; --creme:#fdf4e3;
+    --inkt:#26211c; --wit:#fffdf8;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Trebuchet MS',Verdana,sans-serif;
+    background:linear-gradient(180deg,#8f0f1e 0%, #6d0b16 100%);
+    color:var(--inkt); min-height:100vh;
+    padding-bottom:40px;
+  }
+  #timerbar{
+    position:sticky; top:0; z-index:50;
+    background:var(--rood-donker); color:#ffe9c2;
+    display:flex; justify-content:center; align-items:center; gap:10px;
+    padding:8px 12px; font-size:1.05rem; letter-spacing:1px;
+    border-bottom:2px solid var(--goud);
+  }
+  #timerbar .t{font-weight:bold; font-variant-numeric:tabular-nums;}
+  #timerbar.laag .t{color:#ff9c9c; animation:pulsee 1s infinite;}
+  @keyframes pulsee{50%{opacity:.45;}}
+  main{max-width:560px; margin:0 auto; padding:16px;}
+  section[hidden]{display:none !important;}
+
+  .kaart{
+    background:var(--creme); border-radius:18px; padding:22px 18px;
+    box-shadow:0 8px 24px rgba(0,0,0,.35); margin-top:14px;
+    border:2px solid var(--goud);
+  }
+  h1,h2{font-family:Georgia,'Times New Roman',serif; margin:.2em 0;}
+  h1{color:var(--wit); text-align:center; font-size:1.6rem; line-height:1.25;}
+  h1 .ond{display:block; font-size:.95rem; color:var(--goud); font-style:italic; margin-top:6px;}
+  h2{color:var(--rood);}
+  p{line-height:1.55;}
+  .knop{
+    display:block; width:100%; margin:14px 0 4px; padding:14px;
+    background:var(--rood); color:#fff; border:none; border-radius:14px;
+    font-size:1.1rem; font-weight:bold; letter-spacing:.5px; cursor:pointer;
+    box-shadow:0 4px 0 var(--rood-donker);
+  }
+  .knop:active{transform:translateY(2px); box-shadow:0 2px 0 var(--rood-donker);}
+  .knop.goud{background:var(--goud); color:var(--rood-donker); box-shadow:0 4px 0 #b98427;}
+  .kleinknop{
+    background:none; border:none; color:#f3d9a4; font-size:.85rem;
+    text-decoration:underline; cursor:pointer; display:block; margin:18px auto 0;
+  }
+  .muted{color:#7a6f61; font-size:.9rem;}
+  .verhaal{background:#fff8ea; border-left:4px solid var(--goud); padding:10px 14px; border-radius:0 10px 10px 0; font-style:italic;}
+
+  /* Routekaart */
+  .route{list-style:none; margin:10px 0 0; padding:0; position:relative;}
+  .route::before{content:""; position:absolute; left:21px; top:14px; bottom:14px; width:3px; background:#d9c193; border-radius:2px;}
+  .route li{position:relative; padding:10px 0 10px 54px; margin:0;}
+  .route .knopje{
+    position:absolute; left:0; top:8px; width:44px; height:44px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-size:1.35rem;
+    background:var(--wit); border:2px solid #d9c193;
+  }
+  .route li.klaar .knopje{background:#eaf6ea; border-color:#2e7d32;}
+  .route li.nu .knopje{background:var(--goud); border-color:var(--goud); box-shadow:0 0 0 5px rgba(232,176,75,.35); animation:pulsee 1.6s infinite;}
+  .route li.locked{opacity:.45;}
+  .route .naam{font-weight:bold;}
+  .route .status{font-size:.8rem; color:#7a6f61;}
+  .stempel{
+    position:absolute; right:0; top:8px; font-size:.72rem; font-weight:bold; color:#2e7d32;
+    border:2px solid #2e7d32; border-radius:8px; padding:2px 7px; transform:rotate(-8deg);
+    background:#eaf6ea;
+  }
+
+  /* Volkskrant-stijl puzzel */
+  .vk{
+    font-family:Georgia,'Times New Roman',serif; background:#fff; color:#111;
+    border:2px solid #111; padding:18px 16px; border-radius:4px; margin-top:12px;
+  }
+  .vk .vkop{border-bottom:3px double #111; padding-bottom:6px; margin-bottom:10px; display:flex; justify-content:space-between; font-size:.8rem; text-transform:uppercase; letter-spacing:2px;}
+  .vk h3{margin:4px 0 8px; font-size:1.25rem;}
+  .vk .instructie{font-size:.92rem; margin:0 0 12px;}
+  .rijstroken{display:flex; flex-direction:column; gap:10px; margin-bottom:16px;}
+  .strook{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+  .strook .nummer{width:22px; font-weight:bold; color:#555; font-size:.85rem;}
+  .groep{
+    border:1.5px solid #111; border-radius:6px; padding:8px; min-width:86px; min-height:56px;
+    display:flex; flex-wrap:wrap; gap:5px; align-items:center; justify-content:center; background:#fff;
+  }
+  .groep.vraagteken{font-size:1.6rem; font-weight:bold; background:#f2ede2;}
+  .dot{width:14px; height:14px; border-radius:50%; border:1px solid rgba(0,0,0,.35);}
+  .dot.rood{background:#c62828;} .dot.geel{background:#f4c20d;}
+  .dot.blauw{background:#1a4f9c;} .dot.wit{background:#fff;}
+  .opties{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .optie{border:1.5px solid #111; border-radius:6px; padding:10px 6px; background:#fff; cursor:pointer; text-align:center; font-family:Georgia,serif;}
+  .optie .letter{font-weight:bold; font-size:1.05rem;}
+  .optie .groep{min-width:0; width:100%; margin-bottom:6px;}
+  .optie .woord{font-size:.85rem; font-style:italic;}
+  .optie.fout{animation:schud .4s; border-color:#c62828; background:#fdecec;}
+  .optie.goed{border-color:#2e7d32; background:#eaf6ea;}
+  @keyframes schud{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+
+  /* Vertaler */
+  .vertaler{
+    margin-top:14px; background:#111; color:#ffd76e; border-radius:10px; padding:16px;
+    font-family:Georgia,serif; text-align:center; display:none;
+  }
+  .vertaler.zichtbaar{display:block; animation:fadeIn .5s;}
+  .vertaler .van{font-size:1.1rem; letter-spacing:2px;}
+  .vertaler .pijl{font-size:1.4rem; margin:6px 0;}
+  .vertaler .naar{font-size:1.5rem; font-weight:bold; letter-spacing:4px; color:#7ee08a;}
+  @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+
+  .foutmelding{color:#b3261e; font-weight:bold; min-height:1.3em; font-size:.95rem; margin:6px 0 0;}
+  .hinttekst{color:#8a6d1a; font-style:italic; font-size:.9rem; margin-top:8px;}
+
+  input[type=text]{
+    width:100%; padding:13px; font-size:1.05rem; border:2px solid var(--goud);
+    border-radius:10px; background:#fff; margin-top:8px;
+  }
+  .onthulling{background:#eaf6ea; border:2px solid #2e7d32; border-radius:12px; padding:14px; margin-top:14px; display:none;}
+  .onthulling.zichtbaar{display:block; animation:fadeIn .6s;}
+  .onthulling .locatie{font-size:1.3rem; font-weight:bold; color:#2e7d32; letter-spacing:1px;}
+
+  /* Vaargame */
+  #gamewrap{position:relative; margin-top:12px;}
+  #zeecanvas{width:100%; border-radius:14px; display:block; background:#0d4f6e; border:2px solid var(--goud); touch-action:none;}
+  .gamelabel{display:flex; justify-content:space-between; font-size:.9rem; margin-top:6px; color:#5e0a13; font-weight:bold;}
+  .sensorstatus{font-size:.85rem; color:#7a6f61; margin-top:6px; min-height:1.2em;}
+
+  /* Finale */
+  .gedicht{
+    font-family:Georgia,serif; font-style:italic; background:#fff8ea; border:1px solid var(--goud);
+    border-radius:12px; padding:16px; line-height:1.7; white-space:pre-line;
+  }
+  .slotbanner{
+    background:var(--goud); color:var(--rood-donker); text-align:center; font-weight:bold;
+    border-radius:14px; padding:12px; font-size:1.2rem; letter-spacing:1px;
+  }
+  em.piet{color:var(--rood); font-style:normal; font-weight:bold;}
+</style>
+</head>
+<body>
+
+<div id="timerbar" hidden>
+  <span>⏳ Sint moet voor pakjesavond terug zijn:</span>
+  <span class="t" id="timer">10:00</span>
+</div>
+
+<main>
+  <!-- ============ INTRO ============ -->
+  <section id="screen-intro">
+    <h1>De Stoomboot die verkeerd afslaat
+      <span class="ond">Een speurtocht voor Thomas</span>
+    </h1>
+    <div class="kaart">
+      <div class="verhaal">
+        <p>Beste Thomas,</p>
+        <p>Het zegel van de Grote Pietenraad, hoogste geheimhouding, subsidieverstrekking Sinterklaas B.V.:</p>
+        <p>Het is misgegaan. In de nacht van afgelopen vrijdag heeft de <em class="piet">stoomboot van Sint een verkeerde afslag genomen</em>. In plaats van richting de pakjesavond voer de boot de grote vaarroute op en meerde hij aan… in <strong>Azië</strong>.</p>
+        <p>Sint is nu ergens tussen Vietnam, Thailand, Cambodja en Indonesië, en de cadeaus zijn verspreid achtergelaten in de havens onderweg.</p>
+        <p>Jij bent de enige die hem terug kan vinden. Volg de route, los elke haven op en wees op tijd: <strong>de boot moet vóór pakjesavond terug zijn.</strong></p>
+      </div>
+      <button class="knop goud" id="btnStart">⛵ Start de reis</button>
+      <p class="muted" style="text-align:center; margin-top:10px;">Bij het starten begint de klok te lopen. Snelheid is nodig, Sint wacht.</p>
+    </div>
+  </section>
+
+  <!-- ============ ROUTEKAART ============ -->
+  <section id="screen-map" hidden>
+    <h1>De Route
+      <span class="ond">Havens van de stoomboot</span>
+    </h1>
+    <div class="kaart">
+      <p class="muted">Zo vaart de stoomboot. Elke haven levert een cadeau op. Wie alle havens aandoet, vindt Sint zelf.</p>
+      <ul class="route" id="routelijst">
+        <li data-stap="0">
+          <div class="knopje">🇪🇸</div>
+          <div class="naam">Spanje — vertrekhaven</div>
+          <div class="status">Hier ging het mis: verkeerde afslag genomen.</div>
+        </li>
+        <li data-stap="1">
+          <div class="knopje">📦</div>
+          <div class="naam">Haven 1 — De Pakjeskist</div>
+          <div class="status">De Pieten verzegelden een aanwijzing in een kist vol her en der geduwde pakjes.</div>
+          <div class="stempel" hidden>HAVEN GEHAALD</div>
+        </li>
+        <li data-stap="2">
+          <div class="knopje">🎨</div>
+          <div class="naam">Haven 2 — De Kleurenwijk</div>
+          <div class="status">Hier spraken de Pieten in hun eigen taal over een warme plek.</div>
+          <div class="stempel" hidden>HAVEN GEHAALD</div>
+        </li>
+        <li data-stap="3">
+          <div class="knopje">🚢</div>
+          <div class="naam">Finale haven — Waar Sint ligt te dampen</div>
+          <div class="status">De laatste etappe. Alleen te bevaren vanaf een telefoon.</div>
+          <div class="stempel" hidden>HAVEN GEHAALD</div>
+        </li>
+        <li data-stap="4">
+          <div class="knopje">🎁</div>
+          <div class="naam">Pakjesavond — thuis</div>
+          <div class="status">Eindbestemming. Kom je hier, dan heb je Sint gevonden.</div>
+        </li>
+      </ul>
+      <button class="knop" id="btnVerder">Vaar verder ➜</button>
+      <button class="kleinknop" id="btnReset">↺ opnieuw beginnen</button>
+    </div>
+  </section>
+
+  <!-- ============ HAVEN 1 ============ -->
+  <section id="screen-h1" hidden>
+    <h1>Haven 1 — De Pakjeskist
+      <span class="ond">3D-puzzel van de Pieten</span>
+    </h1>
+    <div class="kaart">
+      <div class="verhaal">
+        <p>In de laadruimte van de stoomboot staat een <strong>doos met 15 vreemd gevormde pakjes</strong>. De Piet die de aanwijzing verstopte, schreef zijn boodschap op de kist — maar pas als <em>alle pakjes precies passen</em>, staat de hele boodschap goed leesbaar bovenaan.</p>
+        <p>Vul de doos. Alles moet passen, niets mag uitsteken. De woorden die dan zichtbaar zijn, typ je hieronder in.</p>
+      </div>
+      <label for="antwoord1"><strong>Wat staat er in dikke letters op de pakjeskist?</strong></label>
+      <input type="text" id="antwoord1" autocomplete="off" placeholder="typ hier wat je ziet…">
+      <button class="knop" id="btnCheck1">Controleer de boodschap</button>
+      <p class="foutmelding" id="fout1"></p>
+      <p class="hinttekst" id="hint1" hidden>Hint: de Piet schreef het met stift — het gaat over de plek waar de stroom vandaan komt. Eén woord, twee stukken.</p>
+
+      <div class="onthulling" id="onthulling1">
+        <p>🌀 De Piet die op wacht stond knikt tevreden: <em>"Klopt helemaal. Je mag doorvaren."</em></p>
+        <p>Hij fluistert de havenaanwijzing:</p>
+        <p class="locatie">» ZOEK IN DE METERKAST «</p>
+        <p class="muted">Daar ligt het eerste cadeau, verstopt waar de stroom vandaan komt.</p>
+      </div>
+      <button class="knop goud" id="btnKlaar1" hidden>Terug naar de route ➜</button>
+    </div>
+  </section>
+
+  <!-- ============ HAVEN 2 ============ -->
+  <section id="screen-h2" hidden>
+    <h1>Haven 2 — De Kleurenwijk
+      <span class="ond">Krantenpuzzel van de Pietenraad</span>
+    </h1>
+    <div class="kaart">
+      <div class="vk">
+        <div class="vkop"><span>Pietenblad — Puzzelrubriek</span><span>Nr. 2</span></div>
+        <h3>Wat zou er op het vraagteken kunnen staan?</h3>
+        <p class="instructie">De Pieten van de Kleurenwijk hangen hun signalen in vlagkleuren uit: rood, geel, blauw en wit — de kleuren van de landen waar de stoomboot voer. Let op <strong>twee dingen tegelijk</strong>: hoevéél stippen er in elke groep zitten én welke kleur aan de beurt is.</p>
+        <div class="rijstroken">
+          <div class="strook"><span class="nummer">1</span>
+            <div class="groep" data-g="rood-1"></div>
+            <div class="groep" data-g="geel-2"></div>
+            <div class="groep" data-g="blauw-3"></div>
+          </div>
+          <div class="strook"><span class="nummer">2</span>
+            <div class="groep" data-g="wit-4"></div>
+            <div class="groep" data-g="rood-5"></div>
+            <div class="groep" data-g="geel-6"></div>
+          </div>
+          <div class="strook"><span class="nummer">3</span>
+            <div class="groep" data-g="blauw-7"></div>
+            <div class="groep" data-g="wit-8"></div>
+            <div class="groep vraagteken">?</div>
+          </div>
+        </div>
+        <p class="instructie" style="margin-bottom:6px;">Kies het juiste teken. Onder elk teken staat wat de Pieten er in hun eigen taal van zeggen.</p>
+        <div class="opties">
+          <button class="optie" data-optie="A"><div class="groep" data-g="geel-9"></div><span class="letter">A</span><div class="woord">"koud koud bak"</div></button>
+          <button class="optie" data-optie="B"><div class="groep" data-g="rood-9"></div><span class="letter">B</span><div class="woord">"warm warm bak"</div></button>
+          <button class="optie" data-optie="C"><div class="groep" data-g="wit-9"></div><span class="letter">C</span><div class="woord">"heet heet pot"</div></button>
+          <button class="optie" data-optie="D"><div class="groep" data-g="rood-8"></div><span class="letter">D</span><div class="woord">"warm warm pan"</div></button>
+        </div>
+      </div>
+      <p class="foutmelding" id="fout2"></p>
+      <p class="hinttekst" id="hint2" hidden>Hint: de kleuren roteren steeds door (rood → geel → blauw → wit → rood → …) en het aantal stippen groeit elke groep met één. En onthoud: <em>warm</em> zeggen de Pieten bij hun rood.</p>
+
+      <div class="vertaler" id="vertaler">
+        <div>🌀 Pietenslang-vertaler actief…</div>
+        <div class="van">"WARM WARM BAK"</div>
+        <div class="pijl">⬇ vertaalt ⬇</div>
+        <div class="naar">PANNENLADE</div>
+      </div>
+
+      <div class="onthulling" id="onthulling2">
+        <p>De Piet van de Kleurenwijk lacht: <em>"Prima aanvraag, alles klopt en de verantwoording is in orde. Je krijgt goedkeuring tot doorvaren."</em></p>
+        <p class="locatie">» ZOEK IN DE PANNENLADE «</p>
+        <p class="muted">Het tweede cadeau ligt in de keuken, waar het warm en droog blijft.</p>
+      </div>
+      <button class="knop goud" id="btnKlaar2" hidden>Terug naar de route ➜</button>
+    </div>
+  </section>
+
+  <!-- ============ HAVEN 3 : VAARGAME ============ -->
+  <section id="screen-h3" hidden>
+    <h1>Finale haven — Waar Sint ligt te dampen
+      <span class="ond">Alleen te bevaren vanaf een telefoon</span>
+    </h1>
+    <div class="kaart">
+      <div class="verhaal">
+        <p>De laatste etappe. Sint ligt ergens voor anker in een smalle baai, omringd van boeien. <strong>Kantel je telefoon naar links en rechts</strong> om de stoomboot te sturen, vaar door de poorten en raak de boeien niet: de romp houdt maar drie botsingen aan.</p>
+        <p>Haal <strong>10 poorten</strong> en je meert af bij Sint zelf.</p>
+      </div>
+      <button class="knop goud" id="btnZeil">⚓ Laat de boot los</button>
+      <div id="gamewrap" hidden>
+        <canvas id="zeecanvas" width="420" height="520"></canvas>
+        <div class="gamelabel">
+          <span id="gpoorten">Poorten: 0 / 10</span>
+          <span id="gleven"> Romp: ⚓⚓⚓</span>
+        </div>
+        <p class="sensorstatus" id="sensorstatus"></p>
+      </div>
+      <div class="onthulling" id="onthulling3">
+        <p>💥 De mist trekt op. Daar ligt hij: de <strong>stoomboot van Sint</strong>, veilig afgemeerd. Sint wuift van boven dek.</p>
+        <p><em>"Thomas! Je hebt de hele route gezeild — knap werk. Eén pakje heb ik nog bij me, maar deze oude heer is het warm geworden. Ik lig waar het huis het heetst is, waar zelfs de stoomboot zijn stoom vandaan zou willen hebben…"</em></p>
+        <p class="locatie">» ZOEK BIJ DE CV-KETEL «</p>
+      </div>
+      <button class="knop goud" id="btnKlaar3" hidden>Naar pakjesavond 🎁</button>
+    </div>
+  </section>
+
+  <!-- ============ FINALE ============ -->
+  <section id="screen-finale" hidden>
+    <h1>Sint is thuis
+      <span class="ond">Pakjesavond gered</span>
+    </h1>
+    <div class="kaart">
+      <div class="slotbanner">🎁 SINT GEVONDEN — PAKJESAVOND GERED 🎁</div>
+      <p style="margin-top:14px;">Van de Grote Pietenraad, ter goedkeuring voorgedragen en volledig verantwoord:</p>
+      <div class="gedicht">Beste Thomas,
+
+De stoomboot nam een afslag, ergens in de nacht:
+een Piet aan het roer die de koers niet meer dacht.
+Zo voer hij naar het Oosten, langs vier mooie land,
+met Sint aan de overzijde, licht verbrand.
+
+Maar jij: je kwam, je zag en puzzelde met glans —
+de kist, de kleuren, de baai: geen enkele keer een kans!
+Zoals jouw aanvragen bij ERAC: stipt, scherp, compleet.
+Sint zeilde achter je aan, de ketel warm — pakjesavond gered. Geniet!
+
+En nu de laatste vraag, van ons, de hele Pietentroep:
+welke plek in huis verwarmt de stoomboot en zijn schroef?
+Daar ligt het allermooiste pak, vers oranje gepaakt —
+vergeet de ketel niet, want daar heb jij... je grootste cadeau verwacht.
+</div>
+      <p class="muted" style="text-align:center; margin-top:12px;">Van harte, en welverdiend. 🎅⛵</p>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ================= Staat & opslag ================= */
+var SINT_KEY = "sintSpeurtochtThomas_v1";
+var staat = { gestart:false, startTs:null, haven1:false, haven2:false, haven3:false, klaar:false };
+
+function laad(){
+  try{
+    var r = localStorage.getItem(SINT_KEY);
+    if(r){ var p = JSON.parse(r); for(var k in staat){ if(p[k]!==undefined) staat[k]=p[k]; } }
+  }catch(e){}
+}
+function slaOp(){ try{ localStorage.setItem(SINT_KEY, JSON.stringify(staat)); }catch(e){} }
+function resetAlles(){ try{ localStorage.removeItem(SINT_KEY); }catch(e){} location.reload(); }
+
+laad();
+
+/* ================= Timer (10 minuten) ================= */
+var TOTALE_MINUTEN = 10;
+var timerEl = document.getElementById("timer");
+var timerBar = document.getElementById("timerbar");
+var pakjesGeroepen = false;
+
+function startTimer(){
+  if(!staat.gestart){
+    staat.gestart = true;
+    staat.startTs = Date.now();
+    slaOp();
+  }
+  timerBar.hidden = false;
+  tikTimer();
+}
+function tikTimer(){
+  if(!staat.gestart) return;
+  var verstreken = Date.now() - staat.startTs;
+  var rest = TOTALE_MINUTEN*60*1000 - verstreken;
+  if(rest <= 0){
+    timerEl.textContent = "00:00";
+    timerBar.classList.add("laag");
+    if(!pakjesGeroepen){
+      pakjesGeroepen = true;
+      alert("⏰ Pakjesavond is begonnen! Sint vaart zo hard hij kan — blijf de puzzels oplossen, de cadeaus wachten op je.");
+    }
+    return;
+  }
+  var min = Math.floor(rest/60000);
+  var sec = Math.floor((rest%60000)/1000);
+  timerEl.textContent = (min<10?"0":"")+min+":"+(sec<10?"0":"")+sec;
+  if(rest < 60000) timerBar.classList.add("laag");
+  setTimeout(tikTimer, 250);
+}
+if(staat.gestart){ startTimer(); }
+
+/* ================= Schermen ================= */
+var schermen = ["screen-intro","screen-map","screen-h1","screen-h2","screen-h3","screen-finale"];
+function toon(id){
+  schermen.forEach(function(s){ document.getElementById(s).hidden = (s!==id); });
+  window.scrollTo(0,0);
+}
+
+/* ================= Route ================= */
+var ICOON = ["🇪🇸","📦","🎨","🚢","🎁"];
+function huidigeHaven(){
+  if(!staat.haven1) return 1;
+  if(!staat.haven2) return 2;
+  if(!staat.haven3) return 3;
+  return 4;
+}
+function tekenRoute(){
+  var h = huidigeHaven();
+  var items = document.querySelectorAll("#routelijst li");
+  for(var i=0;i<items.length;i++){
+    var li = items[i];
+    var stap = parseInt(li.getAttribute("data-stap"),10);
+    li.classList.remove("klaar","nu","locked");
+    var stempel = li.querySelector(".stempel");
+    if(stempel) stempel.hidden = true;
+    var knopje = li.querySelector(".knopje");
+    if(stap===0){ /* Spanje */ knopje.textContent = ICOON[stap]; }
+    else if(stap===4){
+      if(staat.klaar){ li.classList.add("klaar"); knopje.textContent = "✅"; }
+      else if(h===4){ li.classList.add("nu"); knopje.textContent = ICOON[stap]; }
+      else { li.classList.add("locked"); knopje.textContent = ICOON[stap]; }
+    }
+    else{
+      if(h > stap){ li.classList.add("klaar"); knopje.textContent = "✅"; if(stempel) stempel.hidden=false; }
+      else if(h === stap){ li.classList.add("nu"); knopje.textContent = ICOON[stap]; }
+      else { li.classList.add("locked"); knopje.textContent = ICOON[stap]; }
+    }
+  }
+  var btn = document.getElementById("btnVerder");
+  if(h===4 && !staat.klaar) btn.textContent = "Stap aan de wal van pakjesavond 🎁";
+  else if(staat.klaar) btn.textContent = "Bekijk het slotwoord 🎄";
+  else btn.textContent = "Vaar naar Haven " + h + " ➜";
+}
+document.getElementById("btnVerder").addEventListener("click", function(){
+  var h = huidigeHaven();
+  if(staat.klaar){ toon("screen-finale"); return; }
+  if(h===4){ staat.klaar = true; slaOp(); tekenRoute(); toon("screen-finale"); return; }
+  toon("screen-h"+h);
+});
+document.getElementById("btnReset").addEventListener("click", function(){
+  if(confirm("Weet je zeker dat je de hele speurtocht opnieuw wilt beginnen?")) resetAlles();
+});
+
+/* ================= Startknop ================= */
+document.getElementById("btnStart").addEventListener("click", function(){
+  startTimer();
+  tekenRoute();
+  toon("screen-map");
+});
+
+/* ================= Antwoordnormalisatie ================= */
+function norm(s){
+  return (s||"").toLowerCase()
+    .replace(/[éèë]/g,"e").replace(/[áà]/g,"a").replace(/[íï]/g,"i")
+    .replace(/[óö]/g,"o").replace(/[úü]/g,"u")
+    .replace(/[^a-z0-9]/g,"");
+}
+
+/* ================= HAVEN 1 ================= */
+document.getElementById("btnCheck1").addEventListener("click", check1);
+document.getElementById("antwoord1").addEventListener("keydown", function(e){ if(e.key==="Enter") check1(); });
+var pogingen1 = 0;
+function check1(){
+  var v = norm(document.getElementById("antwoord1").value);
+  var fout = document.getElementById("fout1");
+  if(v === "stroomdoos" || v === "destroomdoos" || v === "stroom" || v === "stroomdozen"){
+    document.getElementById("fout1").textContent = "";
+    document.getElementById("onthulling1").classList.add("zichtbaar");
+    document.getElementById("btnCheck1").hidden = true;
+    document.getElementById("antwoord1").disabled = true;
+    document.getElementById("hint1").hidden = true;
+    document.getElementById("btnKlaar1").hidden = false;
+    staat.haven1 = true; slaOp();
+    piep(660); piep(880,150);
+  } else {
+    pogingen1++;
+    fout.textContent = "Nee, dat staat er niet op de kist. Kijk nog eens goed naar de goed gevulde doos…";
+    if(pogingen1 >= 2) document.getElementById("hint1").hidden = false;
+    piep(180,120);
+  }
+}
+document.getElementById("btnKlaar1").addEventListener("click", function(){
+  tekenRoute(); toon("screen-map");
+});
+
+/* ================= HAVEN 2 : stippenpuzzel ================= */
+var KLEUR = {rood:"#c62828", geel:"#f4c20d", blauw:"#1a4f9c", wit:"#ffffff"};
+function vulGroepen(){
+  document.querySelectorAll(".groep[data-g]").forEach(function(g){
+    var deel = g.getAttribute("data-g").split("-");
+    var kleur = deel[0], aantal = parseInt(deel[1],10);
+    g.innerHTML = "";
+    for(var i=0;i<aantal;i++){
+      var d = document.createElement("span");
+      d.className = "dot "+kleur;
+      g.appendChild(d);
+    }
+  });
+}
+vulGroepen();
+
+var pogingen2 = 0;
+document.querySelectorAll(".optie").forEach(function(o){
+  o.addEventListener("click", function(){
+    if(staat.haven2) return;
+    var keuze = o.getAttribute("data-optie");
+    var fout = document.getElementById("fout2");
+    if(keuze === "B"){
+      fout.textContent = "";
+      o.classList.add("goed");
+      document.querySelectorAll(".optie").forEach(function(x){ x.disabled = true; });
+      document.getElementById("hint2").hidden = true;
+      piep(660); setTimeout(function(){piep(880);},180);
+      // vertaler-animatie
+      var v = document.getElementById("vertaler");
+      setTimeout(function(){
+        v.classList.add("zichtbaar");
+        setTimeout(function(){
+          document.getElementById("onthulling2").classList.add("zichtbaar");
+          document.getElementById("btnKlaar2").hidden = false;
+          staat.haven2 = true; slaOp();
+          piep(990,200);
+        }, 1800);
+      }, 600);
+    } else {
+      pogingen2++;
+      o.classList.add("fout");
+      setTimeout(function(){ o.classList.remove("fout"); }, 500);
+      fout.textContent = "Hm, de Pieten schudden hun hoofd. Dat is niet hun signaal.";
+      if(pogingen2 >= 2) document.getElementById("hint2").hidden = false;
+      piep(180,120);
+    }
+  });
+});
+document.getElementById("btnKlaar2").addEventListener("click", function(){
+  tekenRoute(); toon("screen-map");
+});
+
+/* ================= Piepje ================= */
+function piep(freq, duur){
+  try{
+    var ctx = piep._ctx || (piep._ctx = new (window.AudioContext||window.webkitAudioContext)());
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.frequency.value = freq; o.type = "sine";
+    g.gain.value = 0.08;
+    o.connect(g); g.connect(ctx.destination);
+    o.start();
+    g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + (duur||250)/1000);
+    o.stop(ctx.currentTime + (duur||250)/1000 + 0.05);
+  }catch(e){}
+}
+
+/* ================= HAVEN 3 : vaargame ================= */
+var canvas = document.getElementById("zeecanvas");
+var ctx2 = canvas.getContext("2d");
+var W = canvas.width, H = canvas.height;
+
+var game = {
+  loopt:false, tilt:0, bootX:W/2, vx:0,
+  poorten:0, leven:3, onkwetsbaar:0,
+  objecten:[], spawnTimer:0, snelheid:3.2, laatsteSensor:0, toetsen:{}, toetsModus:false,
+  raf:null, laatsteTijd:0
+};
+
+var sensorstatus = document.getElementById("sensorstatus");
+var kantelLaatste = null;
+
+window.addEventListener("deviceorientation", function(e){
+  if(e.gamma === null || e.beta === null) return;
+  game.tilt = e.gamma;           // links/rechts kantelen (portret)
+  game.laatsteSensor = Date.now();
+  kantelLaatste = e.gamma.toFixed(1);
+});
+window.addEventListener("keydown", function(e){ game.toetsen[e.key] = true; if(e.key.startsWith("Arrow")) e.preventDefault(); });
+window.addEventListener("keyup", function(e){ game.toetsen[e.key] = false; });
+
+document.getElementById("btnZeil").addEventListener("click", async function(){
+  var wrap = document.getElementById("gamewrap");
+  wrap.hidden = false;
+  // iOS toestemming
+  try{
+    if(typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function"){
+      var antw = await DeviceOrientationEvent.requestPermission();
+      if(antw !== "granted") sensorstatus.textContent = "Kanteltoestemming geweigerd — zonder sensoren kun je niet sturen.";
+    }
+  }catch(e){}
+  startVaart();
+});
+
+function startVaart(){
+  game.loopt = true; game.poorten = 0; game.leven = 3;
+  game.bootX = W/2; game.vx = 0; game.objecten = [];
+  game.spawnTimer = 0; game.onkwetsbaar = 0; game.snelheid = 3.2;
+  game.laatsteTijd = performance.now();
+  game.laatsteSensor = Date.now();
+  updateGameLabel();
+  sensorstatus.textContent = "Kantel je telefoon om te sturen…";
+  if(game.raf) cancelAnimationFrame(game.raf);
+  game.raf = requestAnimationFrame(lus);
+  setTimeout(function(){
+    if(Date.now() - game.laatsteSensor > 2500 && !game.toetsModus){
+      game.toetsModus = true;
+      sensorstatus.innerHTML = "📱 Geen kantelsensor gevonden.<br><em>Testmodus:</em> stuur met de pijltjestoetsen ← → (op een echte telefoon werkt kantelen vanzelf).";
+    }
+  }, 2600);
+}
+
+function updateGameLabel(){
+  document.getElementById("gpoorten").textContent = "Poorten: " + game.poorten + " / 10";
+  var l = "";
+  for(var i=0;i<3;i++) l += (i < game.leven ? "⚓" : "·");
+  document.getElementById("gleven").textContent = " Romp: " + l;
+}
+
+function spawnObject(){
+  var doek = 90;
+  var cx = 60 + Math.random()*(W-120);
+  game.objecten.push({type:"poort", x:cx, y:-30, w:doek, raak:false});
+  if(Math.random() < 0.7){
+    game.objecten.push({type:"noot", x:20+Math.random()*(W-40), y:-60-Math.random()*40});
+  }
+}
+
+function lus(tijd){
+  if(!game.loopt) return;
+  var dt = Math.min(40, tijd - game.laatsteTijd); game.laatsteTijd = tijd;
+  var stappen = dt/16.6;
+
+  // besturing
+  var doel = 0;
+  if(Date.now() - game.laatsteSensor < 1500){ doel = game.tilt/28; }
+  if(game.toetsModus){
+    if(game.toetsen["ArrowLeft"]) doel = -1;
+    if(game.toetsen["ArrowRight"]) doel = 1;
+  }
+  game.vx = game.vx*0.90 + doel*0.55*stappen;
+  game.vx = Math.max(-7, Math.min(7, game.vx));
+  game.bootX += game.vx*stappen;
+  game.bootX = Math.max(26, Math.min(W-26, game.bootX));
+
+  // spawnen
+  game.spawnTimer -= dt;
+  if(game.spawnTimer <= 0){
+    spawnObject();
+    game.spawnTimer = 1500;
+    game.snelheid = Math.min(5.4, game.snelheid + 0.08);
+  }
+
+  // bewegen + botsingen
+  var bootY = H-70;
+  for(var i=game.objecten.length-1;i>=0;i--){
+    var o = game.objecten[i];
+    o.y += game.snelheid*stappen;
+    if(o.y > H+60){ game.objecten.splice(i,1); continue; }
+
+    if(o.type === "noot"){
+      if(Math.abs(o.x-game.bootX)<26 && Math.abs(o.y-bootY)<30){
+        game.objecten.splice(i,1); piep(1200,80);
+      }
+      continue;
+    }
+    // poort
+    var binnenPoort = Math.abs(o.x - game.bootX) < o.w/2;
+    if(!o.raak && o.y > bootY-8 && o.y < bootY+30){
+      if(binnenPoort){
+        o.raak = true; game.poorten++; updateGameLabel(); piep(740,90);
+        if(game.poorten >= 10){ winVaart(); return; }
+      } else if(game.onkwetsbaar <= 0){
+        game.leven--; game.onkwetsbaar = 1200; updateGameLabel();
+        piep(140,200);
+        if(game.leven <= 0){ verliesVaart(); return; }
+      }
+    }
+  }
+  if(game.onkwetsbaar > 0) game.onkwetsbaar -= dt;
+
+  // tekenen
+  tekenZee();
+  for(var j=0;j<game.objecten.length;j++) tekenObject(game.objecten[j]);
+  tekenBoot(bootY);
+
+  game.raf = requestAnimationFrame(lus);
+}
+
+function tekenZee(){
+  ctx2.fillStyle = "#0d4f6e";
+  ctx2.fillRect(0,0,W,H);
+  ctx2.strokeStyle = "rgba(255,255,255,.12)";
+  ctx2.lineWidth = 2;
+  var verschuif = (performance.now()/40)%40;
+  for(var y=-40+verschuif; y<H; y+=40){
+    ctx2.beginPath(); ctx2.moveTo(0,y); ctx2.lineTo(W,y); ctx2.stroke();
+  }
+}
+
+function tekenObject(o){
+  if(o.type === "noot"){
+    ctx2.font = "22px serif";
+    ctx2.fillText("🥮", o.x-11, o.y+8);
+    return;
+  }
+  var x1 = o.x - o.w/2, x2 = o.x + o.w/2;
+  ctx2.strokeStyle = o.raak ? "#7ee08a" : "#ffd76e";
+  ctx2.lineWidth = 6;
+  ctx2.beginPath(); ctx2.moveTo(x1,o.y); ctx2.lineTo(x1+18,o.y); ctx2.stroke();
+  ctx2.beginPath(); ctx2.moveTo(x2-18,o.y); ctx2.lineTo(x2,o.y); ctx2.stroke();
+  ctx2.fillStyle = o.raak ? "#2e7d32" : "#c62828";
+  ctx2.beginPath(); ctx2.arc(x1,o.y,11,0,7); ctx2.fill();
+  ctx2.beginPath(); ctx2.arc(x2,o.y,11,0,7); ctx2.fill();
+}
+
+function tekenBoot(y){
+  var knip = game.onkwetsbaar > 0 && Math.floor(game.onkwetsbaar/120)%2===0;
+  ctx2.globalAlpha = knip ? 0.4 : 1;
+  ctx2.font = "34px serif";
+  ctx2.textAlign = "center";
+  ctx2.fillText("⛵", game.bootX, y+12);
+  ctx2.textAlign = "left";
+  ctx2.globalAlpha = 1;
+  // stoomwolkjes
+  ctx2.fillStyle = "rgba(255,255,255,.5)";
+  var puff = (performance.now()/300)%1;
+  ctx2.beginPath(); ctx2.arc(game.bootX-14, y-26-puff*10, 4+puff*4, 0, 7); ctx2.fill();
+  ctx2.beginPath(); ctx2.arc(game.bootX+10, y-30-puff*8, 3+puff*3, 0, 7); ctx2.fill();
+}
+
+function winVaart(){
+  game.loopt = false;
+  piep(660); setTimeout(function(){piep(880);},150); setTimeout(function(){piep(1100);},300);
+  document.getElementById("onthulling3").classList.add("zichtbaar");
+  document.getElementById("btnKlaar3").hidden = false;
+  sensorstatus.textContent = "";
+  staat.haven3 = true; slaOp();
+}
+function verliesVaart(){
+  game.loopt = false;
+  alert("💥 De romp kon het niet aan! De Pieten hebben de boot alweer gerepareerd — probeer het nog eens, Sint heeft haast.");
+  startVaart();
+}
+document.getElementById("btnKlaar3").addEventListener("click", function(){
+  tekenRoute(); toon("screen-map");
+});
+
+/* ================= Initialisatie ================= */
+if(staat.gestart){
+  tekenRoute();
+  if(!staat.klaar) toon("screen-map"); else toon("screen-finale");
+} else {
+  toon("screen-intro");
+}
+</script>
+</body>
+</html>
